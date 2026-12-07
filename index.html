@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#080d18">
+  <title>MOTION PS 4 — Central de movimento</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <header><div class="brand-mark">M</div><div><p class="eyebrow">LABORATÓRIO DE CONTROLE</p><h1>MOTION <span>PS 4</span></h1></div><div class="status" id="status"><i></i> aguardando controle</div></header>
+  <main>
+    <section class="hero panel">
+      <div><p class="eyebrow">PROTÓTIPO 01 · DIAGNÓSTICO</p><h2>Seu DualShock, seus movimentos.</h2><p class="muted">Conecte o controle ao Android por Bluetooth e pressione qualquer botão para o navegador reconhecê-lo.</p>
+        <button id="connect">PROCURAR CONTROLE</button>
+        <p class="hint" id="connectHint">No Android, emparelhe primeiro em Configurações → Bluetooth. Depois volte e aperte um botão do controle.</p>
+      </div>
+      <div class="orb-wrap"><div class="orb"></div><div class="orb-ring"></div><span>INPUT LAB</span></div>
+    </section>
+    <section class="grid">
+      <article class="panel view-panel"><div class="section-head"><div><p class="eyebrow">VISUALIZAÇÃO 3D</p><h3>Modelo de controle</h3></div><span class="tag" id="motionSource">aguardando dados</span></div><div id="scene"></div><p class="hint" id="sceneHint">A orientação mostrada aqui será identificada pela fonte de dados. Nenhum movimento será inventado.</p></article>
+      <article class="panel"><p class="eyebrow">ESTADO DO DUALSHOCK</p><h3 id="padName">Nenhum controle detectado</h3><div class="metric"><span>Conexão</span><b id="padConnection">Desconectado</b></div><div class="metric"><span>Índice</span><b id="padIndex">—</b></div><div class="metric"><span>Botões pressionados</span><b id="pressed">0</b></div><div class="metric"><span>Eixos</span><b id="axesText">—</b></div><div class="button-grid" id="buttons"></div></article>
+    </section>
+    <section class="panel"><div class="section-head"><div><p class="eyebrow">SENSORES DO ANDROID</p><h3>Teste de orientação do celular</h3></div><span class="tag">não é o sensor do controle</span></div><p class="muted">Este teste mede o giroscópio/orientação do próprio telefone. Ele serve para validar a visualização e não deve ser confundido com os sensores internos do DualShock 4.</p><button class="secondary" id="phoneSensor">ATIVAR SENSORES DO CELULAR</button><div class="sensor-grid"><div><span>Alfa · Z</span><b id="alpha">—</b></div><div><span>Beta · X</span><b id="beta">—</b></div><div><span>Gama · Y</span><b id="gamma">—</b></div></div><p class="hint" id="sensorHint">Aguardando permissão.</p></section>
+    <section class="panel note"><p class="eyebrow">IMPORTANTE SOBRE 6DOF</p><p>O Gamepad API do navegador normalmente entrega botões e eixos, não os dados brutos do giroscópio/acelerômetro do DualShock 4. Além disso, acelerômetro + giroscópio sem referência externa não fornecem posição 6DOF estável. Esta primeira versão identifica o que realmente chega ao navegador antes de escolher a próxima etapa.</p></section>
+  </main>
+  <footer>MOTION PS 4 · Projeto experimental independente · Não afiliado à Sony.</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
